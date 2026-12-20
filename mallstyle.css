@@ -1,0 +1,26 @@
+body {
+    text-align: center;
+    margin: 0px;
+    background-color:rgb(255, 255, 255);
+    background-position: 80% auto;
+    background-repeat: no-repeat;
+
+}
+h1 {
+    color: rgb(0, 0, 0);
+    font-size: 50 px;
+}
+p1 {
+    color:rgb(255, 255, 255);
+    font-size: 20px;                         
+}
+ul {
+    display: flex;
+    list-style-type:none;
+
+}
+li {
+    padding:14px;
+}
+
+ 

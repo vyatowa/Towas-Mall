@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towas Mall</title>
+<style>
+  :root {
+    --blue: #be4a6e;
+    --blue-dark: #99365a;
+    --blue-light: #fdeef3;
+    --blue-mid: #f8d3df;
+    --gray-soft: #f9dbe4;
+    --slate: #7a2f4b;
+    --text: #3b2a31;
+    --muted: #8a6b78;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    background: #fffafb;
+    color: var(--text);
+  }
+
+  a { text-decoration: none; }
+  ul { list-style: none; }
+  button { font-family: inherit; }
+
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- TOP STRIP ---------- */
+  .topbar { background: var(--gray-soft); color: var(--slate); font-size: 13px; }
+  .topbar .wrap {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 34px; white-space: nowrap;
+  }
+  .topbar a { color: var(--slate); margin-left: 18px; }
+  .topbar a:hover { color: var(--blue); text-decoration: underline; }
+
+  /* ---------- MAIN ROW ---------- */
+  .main { background: #ffffff; }
+  .main .wrap { display: flex; align-items: center; gap: 24px; height: 76px; }
+
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-size: 26px; font-weight: 700; color: var(--text); white-space: nowrap;
+  }
+  .logo span { color: var(--blue); }
+  .logo svg { width: 38px; height: 38px; }
+
+  .search {
+    flex: 1; display: flex; align-items: center; height: 46px;
+    border: 2px solid var(--blue); border-radius: 26px; overflow: hidden; background: #ffffff;
+  }
+  .search select {
+    border: none; background: var(--blue-light); height: 100%;
+    padding: 0 12px 0 16px; font-size: 14px; font-weight: 600; color: var(--text);
+    outline: none; cursor: pointer;
+  }
+  .search input {
+    flex: 1; min-width: 0; border: none; outline: none;
+    padding: 0 16px; font-size: 15px; height: 100%; color: var(--text);
+  }
+  .search button {
+    background: var(--blue); border: none; height: 100%; padding: 0 22px;
+    cursor: pointer; display: flex; align-items: center;
+  }
+  .search button:hover { background: var(--blue-dark); }
+  .search button svg { width: 20px; height: 20px; }
+
+  .actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    background: none; border: none; cursor: pointer; padding: 6px 10px;
+    border-radius: 12px; font-size: 11px; font-weight: 600; color: var(--text);
+  }
+  .icon-btn:hover { background: var(--blue-light); }
+  .icon-btn svg { width: 24px; height: 24px; }
+  .badge {
+    position: absolute; top: 0; right: 6px; background: var(--blue-dark); color: #ffffff;
+    font-size: 10px; font-weight: 700; min-width: 16px; height: 16px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; padding: 0 4px;
+  }
+
+  /* ---------- LINK ROW ---------- */
+  .links { background: var(--blue-mid); }
+  .links .wrap { display: flex; align-items: center; justify-content: space-between; height: 50px; }
+  .menu { display: flex; align-items: center; height: 100%; }
+  .menu > li { position: relative; height: 100%; }
+  .menu > li > a {
+    height: 100%; display: flex; align-items: center; gap: 6px; padding: 0 18px;
+    color: var(--blue-dark); font-size: 15px; font-weight: 600; white-space: nowrap;
+    border-bottom: 3px solid transparent; transition: background 0.2s;
+  }
+  .menu > li > a:hover { background: rgba(255, 255, 255, 0.6); }
+  .menu > li > a.active { border-bottom-color: var(--blue-dark); background: rgba(255, 255, 255, 0.75); }
+  .menu svg { width: 14px; height: 14px; }
+
+  .dropdown {
+    display: none; position: absolute; top: 100%; left: 0; min-width: 210px;
+    background: #ffffff; border-radius: 0 0 12px 12px; padding: 8px;
+    box-shadow: 0 10px 24px rgba(153, 54, 90, 0.18); z-index: 50;
+  }
+  .dropdown a { display: block; padding: 10px 14px; border-radius: 8px; color: var(--text); font-size: 14px; }
+  .dropdown a:hover { background: var(--blue-light); color: var(--blue-dark); }
+  .has-dropdown:hover .dropdown { display: block; }
+
+  .post-btn {
+    background: #ffffff; color: var(--blue-dark); font-size: 14px; font-weight: 700;
+    padding: 9px 20px; border-radius: 22px; white-space: nowrap; border: none; cursor: pointer;
+    transition: background 0.2s;
+  }
+  .post-btn:hover { background: var(--blue-light); }
+
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px; font-weight: 700; padding: 13px 26px; border-radius: 26px;
+    border: 2px solid var(--blue); cursor: pointer; transition: background 0.2s;
+  }
+  .btn-fill { background: var(--blue); color: #ffffff; }
+  .btn-fill:hover { background: var(--blue-dark); border-color: var(--blue-dark); }
+  .btn-line { background: #ffffff; color: var(--blue-dark); }
+  .btn-line:hover { background: var(--blue-light); }
+
+  /* ---------- SLIDER ---------- */
+  .slider { position: relative; overflow: hidden; }
+  .track { display: flex; transition: transform 0.7s ease; }
+  .slide { min-width: 100%; }
+  .slide-inner {
+    max-width: 1200px; margin: 0 auto; padding: 56px 72px;
+    display: flex; align-items: center; gap: 40px; min-height: 400px;
+  }
+  .s1 { background: #fdeef3; }
+  .s2 { background: #fbe6ed; }
+  .s3 { background: #fff3f7; }
+
+  .slide-text { flex: 1; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px; background: #ffffff; color: var(--slate);
+    font-size: 14px; font-weight: 600; padding: 8px 16px; border-radius: 20px;
+    border: 1px solid var(--blue-mid); margin-bottom: 20px;
+  }
+  .tag i { width: 8px; height: 8px; border-radius: 50%; background: var(--blue); display: block; }
+  .slide h1 { font-size: 46px; line-height: 1.12; margin-bottom: 16px; }
+  .slide h1 span { color: var(--blue); }
+  .slide p { font-size: 17px; line-height: 1.6; color: #7a5666; max-width: 480px; margin-bottom: 28px; }
+  .slide-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .slide-art {
+    flex: 0 0 320px; height: 320px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .s1 .slide-art { background: var(--blue-mid); }
+  .s2 .slide-art { background: #f3cdda; }
+  .s3 .slide-art { background: #f6c9d8; }
+  .slide-art svg { width: 160px; height: 160px; }
+
+  .arrow {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+    background: #ffffff; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(153, 54, 90, 0.2);
+  }
+  .arrow:hover { background: var(--blue-light); }
+  .arrow svg { width: 18px; height: 18px; }
+  .prev { left: 16px; }
+  .next { right: 16px; }
+
+  .dots { position: absolute; bottom: 16px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 5px; border: none; cursor: pointer;
+    background: #e3b3c4; transition: width 0.3s, background 0.3s; padding: 0;
+  }
+  .dot.on { width: 28px; background: var(--blue); }
+
+  /* ---------- SECTIONS ---------- */
+  .section { padding: 48px 0 8px; }
+  .section h2 { font-size: 26px; margin-bottom: 20px; }
+
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip {
+    background: #ffffff; border: 1px solid var(--blue-mid); color: var(--slate);
+    font-size: 15px; font-weight: 600; padding: 11px 22px; border-radius: 24px;
+    cursor: pointer; transition: background 0.2s;
+  }
+  .chip:hover { background: var(--blue-mid); }
+  .chip.on { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+  .card {
+    background: #ffffff; border: 1px solid var(--blue-mid); border-radius: 16px;
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card-img {
+    height: 170px; background: var(--blue-light); position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .card-img svg { width: 56px; height: 56px; }
+  .card-cat {
+    position: absolute; top: 12px; left: 12px; background: #ffffff; color: var(--slate);
+    font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 12px;
+  }
+  .card-body { padding: 16px; flex: 1; }
+  .card-title { font-size: 17px; font-weight: 700; margin-bottom: 6px; overflow-wrap: anywhere; }
+  .card-price { font-size: 18px; font-weight: 700; color: var(--blue-dark); margin-bottom: 8px; }
+  .card-meta { font-size: 13px; color: var(--muted); line-height: 1.6; overflow-wrap: anywhere; }
+  .card-actions { display: flex; gap: 10px; padding: 0 16px 12px; }
+  .card-actions a {
+    flex: 1; text-align: center; font-size: 14px; font-weight: 700;
+    padding: 11px 8px; border-radius: 22px; white-space: nowrap;
+  }
+  .wa { background: #1fa855; color: #ffffff; }
+  .wa:hover { background: #188a45; }
+  .call { background: #ffffff; color: var(--blue-dark); border: 2px solid var(--blue); }
+  .call:hover { background: var(--blue-light); }
+  .remove {
+    display: block; width: 100%; background: none; border: none; border-top: 1px solid var(--blue-light);
+    color: var(--muted); font-size: 12px; padding: 9px; cursor: pointer;
+  }
+  .remove:hover { color: #b3261e; }
+
+  .empty {
+    background: #ffffff; border: 2px dashed var(--blue-mid); border-radius: 16px;
+    text-align: center; padding: 48px 20px; color: var(--muted);
+  }
+  .empty strong { display: block; font-size: 18px; color: var(--text); margin-bottom: 8px; }
+  .empty .btn { margin-top: 18px; }
+
+  footer {
+    margin-top: 56px; background: var(--gray-soft); color: var(--slate);
+    text-align: center; font-size: 14px; padding: 24px 14px;
+  }
+
+  /* ---------- POST AN AD WINDOW ---------- */
+  .overlay {
+    display: none; position: fixed; inset: 0; background: rgba(59, 42, 49, 0.55);
+    z-index: 200; align-items: center; justify-content: center; padding: 16px;
+  }
+  .overlay.open { display: flex; }
+  .modal {
+    background: #ffffff; border-radius: 16px; width: 100%; max-width: 480px;
+    max-height: 92vh; overflow-y: auto; padding: 24px;
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .modal h3 { font-size: 22px; }
+  .x { background: none; border: none; font-size: 28px; line-height: 1; cursor: pointer; color: var(--muted); }
+  .field { margin-bottom: 14px; }
+  .field label { display: block; font-size: 13px; font-weight: 700; color: var(--slate); margin-bottom: 5px; }
+  .field input, .field select {
+    width: 100%; font-size: 15px; padding: 11px 12px; border: 1px solid #e6c2cf;
+    border-radius: 10px; color: var(--text); background: #ffffff; font-family: inherit;
+  }
+  .field input:focus, .field select:focus { outline: 2px solid var(--blue); border-color: var(--blue); }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .preview { display: none; width: 100%; max-height: 180px; object-fit: cover; border-radius: 10px; margin-top: 8px; }
+  .error { color: #b3261e; font-size: 13px; min-height: 18px; margin-bottom: 8px; }
+  .modal .btn { width: 100%; }
+
+  /* ---------- SMALLER SCREENS ---------- */
+  @media (max-width: 900px) {
+    .wrap { padding: 0 14px; }
+    .topbar .tagline { display: none; }
+    .main .wrap { gap: 12px; height: 64px; }
+    .logo { font-size: 20px; }
+    .logo svg { width: 30px; height: 30px; }
+    .search select { display: none; }
+    .icon-btn span:not(.badge) { display: none; }
+    .links .wrap { overflow-x: auto; }
+    .dropdown { display: none !important; }
+    .post-btn { margin-left: 10px; }
+
+    .slide-inner { flex-direction: column-reverse; padding: 28px 20px 52px; gap: 20px; text-align: center; min-height: 0; }
+    .slide h1 { font-size: 30px; }
+    .slide p { margin-left: auto; margin-right: auto; font-size: 15px; margin-bottom: 20px; }
+    .slide-btns { justify-content: center; }
+    .slide-art { flex-basis: auto; width: 140px; height: 140px; }
+    .slide-art svg { width: 76px; height: 76px; }
+    .arrow { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .track { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+
+  <div class="topbar">
+    <div class="wrap">
+      <div class="tagline">A Malawi-Wide Online Marketplace</div>
+      <div>
+        <a href="#">Help</a>
+        <a href="#" data-post>Sell with us</a>
+        <a href="#">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="wrap">
+
+      <a href="index.html" class="logo">
+        <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M9 14h22l-1.6 18a3 3 0 0 1-3 2.7H13.6a3 3 0 0 1-3-2.7L9 14z" stroke="#e58aa6" stroke-width="2.6" stroke-linejoin="round"/>
+          <path d="M14.5 17v-3a5.5 5.5 0 0 1 11 0v3" stroke="#e58aa6" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M15.5 24.5c1.2 2.2 3 3.3 4.5 3.3s3.3-1.1 4.5-3.3" stroke="#e58aa6" stroke-width="2.6" stroke-linecap="round"/>
+        </svg>
+        Towas<span>Mall</span>
+      </a>
+
+      <form class="search" id="searchForm">
+        <select id="searchCat" aria-label="Category">
+          <option value="All">All</option>
+          <option value="Fashion">Fashion</option>
+          <option value="Food &amp; Drinks">Food &amp; Drinks</option>
+          <option value="Electronics">Electronics</option>
+          <option value="Home &amp; Garden">Home &amp; Garden</option>
+          <option value="Vehicles">Vehicles</option>
+          <option value="Services">Services</option>
+        </select>
+        <input type="text" id="searchBox" placeholder="Search products...">
+        <button type="submit" aria-label="Search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        </button>
+      </form>
+
+      <div class="actions">
+        <button class="icon-btn" aria-label="Account">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b2a31" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-7 8-7s8 3 8 7"/></svg>
+          <span>Account</span>
+        </button>
+        <button class="icon-btn" aria-label="Saved items">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b2a31" stroke-width="2" stroke-linejoin="round"><path d="M12 21s-8-5.2-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 5.800-8 11-8 11z"/></svg>
+          <span>Saved</span>
+        </button>
+        <button class="icon-btn" aria-label="Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3b2a31" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2.5l2.2 11h10.600l2-8H6.500"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/></svg>
+          <span>Cart</span>
+          <span class="badge">0</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <nav class="links">
+    <div class="wrap">
+      <ul class="menu">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li class="has-dropdown">
+          <a href="#">Categories
+            <svg viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 3l4 4 4-4"/></svg>
+          </a>
+          <ul class="dropdown">
+            <li><a href="#" data-cat="Fashion">Fashion</a></li>
+            <li><a href="#" data-cat="Food &amp; Drinks">Food &amp; Drinks</a></li>
+            <li><a href="#" data-cat="Electronics">Electronics</a></li>
+            <li><a href="#" data-cat="Home &amp; Garden">Home &amp; Garden</a></li>
+            <li><a href="#" data-cat="Vehicles">Vehicles</a></li>
+            <li><a href="#" data-cat="Services">Services</a></li>
+          </ul>
+        </li>
+        <li><a href="#">Shops</a></li>
+        <li><a href="#">Deals
+          <svg viewBox="0 0 24 24" fill="#c9577a"><path d="M12 2c1 4-3 6-3 10a3 3 0 0 0 6 0c0-1-.5-2-1-3 3 1 5 4 5 7a7 7 0 0 1-14 0c0-6 5-8 7-14z"/></svg>
+        </a></li>
+        <li><a href="#">About Us</a></li>
+      </ul>
+      <button class="post-btn" data-post>Post an Ad</button>
+    </div>
+  </nav>
+
+</header>
+
+<main>
+
+  <!-- SLIDING BANNER -->
+  <section class="slider" aria-label="Featured banners">
+    <div class="track" id="track">
+
+      <div class="slide s1">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="tag"><i></i>A Malawi-Wide Online Marketplace</div>
+            <h1>Find it. Post it. <span>Sell it.</span></h1>
+            <p>Browse ads from vendors all over Malawi, then message or call them directly. No checkout, no fuss.</p>
+            <div class="slide-btns">
+              <a href="#ads" class="btn btn-fill">Browse ads</a>
+              <button class="btn btn-line" data-post>Post an Ad</button>
+            </div>
+          </div>
+          <div class="slide-art">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14h22l-1.6 18a3 3 0 0 1-3 2.7H13.6a3 3 0 0 1-3-2.7L9 14z" stroke="#e58aa6" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17v-3a5.5 5.5 0 0 1 11 0v3" stroke="#e58aa6" stroke-width="2" stroke-linecap="round"/><path d="M15.5 24.5c1.2 2.2 3 3.3 4.5 3.3s3.3-1.1 4.5-3.3" stroke="#e58aa6" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide s2">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="tag"><i></i>For vendors</div>
+            <h1>Advertise your business <span>across Malawi</span></h1>
+            <p>Post your product with a photo and a price, and let buyers reach you straight on WhatsApp or by phone.</p>
+            <div class="slide-btns">
+              <button class="btn btn-fill" data-post>Post an Ad</button>
+            </div>
+          </div>
+          <div class="slide-art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e58aa6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v3a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M17.500 6.500a8 8 0 0 1 0 11"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide s3">
+        <div class="slide-inner">
+          <div class="slide-text">
+            <div class="tag"><i></i>For buyers</div>
+            <h1>Message sellers <span>directly</span></h1>
+            <p>Tap WhatsApp or Call on any ad. You deal with the seller yourself, with no middleman.</p>
+            <div class="slide-btns">
+              <a href="#ads" class="btn btn-fill">See latest ads</a>
+            </div>
+          </div>
+          <div class="slide-art">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#e58aa6" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.800 7L3 21l2-5.500A8 8 0 1 1 21 12z"/><path d="M8.500 11h7M8.500 14h4"/></svg>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <button class="arrow prev" id="prev" aria-label="Previous banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#99365a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="arrow next" id="next" aria-label="Next banner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#99365a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <div class="dots" id="dots"></div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Shop by category</h2>
+      <div class="chips" id="chips">
+        <button class="chip on" data-cat="All">All</button>
+        <button class="chip" data-cat="Fashion">Fashion</button>
+        <button class="chip" data-cat="Food &amp; Drinks">Food &amp; Drinks</button>
+        <button class="chip" data-cat="Electronics">Electronics</button>
+        <button class="chip" data-cat="Home &amp; Garden">Home &amp; Garden</button>
+        <button class="chip" data-cat="Vehicles">Vehicles</button>
+        <button class="chip" data-cat="Services">Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADS -->
+  <section class="section" id="ads">
+    <div class="wrap">
+      <h2>Latest ads</h2>
+      <div class="grid" id="adGrid"></div>
+      <div class="empty" id="empty">
+        <strong id="emptyTitle">No ads yet</strong>
+        <span id="emptyText">Ads you post will show up here.</span><br>
+        <button class="btn btn-fill" data-post id="emptyBtn">Post the first ad</button>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Towas Mall. A Malawi-wide online marketplace.</footer>
+
+<!-- POST AN AD WINDOW -->
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <h3 id="modalTitle">Post an Ad</h3>
+      <button class="x" id="closeModal" aria-label="Close">&times;</button>
+    </div>
+    <form id="adForm" novalidate>
+      <div class="field">
+        <label for="fTitle">What are you selling?</label>
+        <input type="text" id="fTitle" maxlength="80" placeholder="e.g. Ladies chitenje dresses">
+      </div>
+      <div class="field">
+        <label for="fCat">Category</label>
+        <select id="fCat">
+          <option value="">Choose a category</option>
+          <option>Fashion</option>
+          <option>Food &amp; Drinks</option>
+          <option>Electronics</option>
+          <option>Home &amp; Garden</option>
+          <option>Vehicles</option>
+          <option>Services</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fPrice">Price (optional)</label>
+        <input type="text" id="fPrice" maxlength="30" placeholder="e.g. MK 25,000">
+      </div>
+      <div class="field">
+        <label for="fLoc">Location</label>
+        <input type="text" id="fLoc" maxlength="40" placeholder="e.g. Blantyre">
+      </div>
+      <div class="field">
+        <label for="fVendor">Shop or seller name</label>
+        <input type="text" id="fVendor" maxlength="50" placeholder="e.g. Mercy's Boutique">
+      </div>
+      <div class="field">
+        <label for="fPhone">WhatsApp / phone number</label>
+        <input type="tel" id="fPhone" maxlength="20" placeholder="e.g. 0999 123 456">
+        <div class="hint">Used for the WhatsApp and Call buttons on the ad.</div>
+      </div>
+      <div class="field">
+        <label for="fPhoto">Photo (optional)</label>
+        <input type="file" id="fPhoto" accept="image/*">
+        <img class="preview" id="preview" alt="Photo preview">
+      </div>
+      <div class="error" id="formError" aria-live="polite"></div>
+      <button type="submit" class="btn btn-fill">Publish ad</button>
+    </form>
+  </div>
+</div>
+
+<script>
+(function () {
+  var KEY = 'towasMallAds';
+  var ads = [];
+  try { ads = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { ads = []; }
+  var state = { cat: 'All', q: '' };
+  var photoData = '';
+
+  function $(id) { return document.getElementById(id); }
+  function esc(t) {
+    return String(t).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(ads)); return true; } catch (e) { return false; }
+  }
+  function normPhone(p) {
+    var d = String(p).replace(/\D/g, '');
+    if (d.indexOf('00') === 0) d = d.slice(2);
+    if (d.charAt(0) === '0') d = '265' + d.slice(1);
+    else if (d.length === 9) d = '265' + d;
+    return d;
+  }
+
+  /* ---------- SHOW ADS ---------- */
+  var BAG = '<svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M9 14h22l-1.6 18a3 3 0 0 1-3 2.7H13.6a3 3 0 0 1-3-2.7L9 14z" stroke="#e58aa6" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 17v-3a5.5 5.5 0 0 1 11 0v3" stroke="#e58aa6" stroke-width="2" stroke-linecap="round"/></svg>';
+
+  function render() {
+    var q = state.q.toLowerCase();
+    var shown = ads.filter(function (a) {
+      var okCat = state.cat === 'All' || a.cat === state.cat;
+      var text = (a.title + ' ' + a.vendor + ' ' + a.loc + ' ' + a.cat).toLowerCase();
+      return okCat && (!q || text.indexOf(q) > -1);
+    });
+
+    var html = '';
+    shown.forEach(function (a) {
+      var img = (a.photo && a.photo.indexOf('data:image/') === 0)
+        ? '<img src="' + a.photo + '" alt="' + esc(a.title) + '">' : BAG;
+      var msg = encodeURIComponent('Hi, I saw your ad on Towas Mall: ' + a.title);
+      html += '<article class="card">' +
+        '<div class="card-img">' + img + '<span class="card-cat">' + esc(a.cat) + '</span></div>' +
+        '<div class="card-body">' +
+          '<div class="card-title">' + esc(a.title) + '</div>' +
+          (a.price ? '<div class="card-price">' + esc(a.price) + '</div>' : '') +
+          '<div class="card-meta">' + esc(a.vendor) + '<br>' + esc(a.loc) + '</div>' +
+        '</div>' +
+        '<div class="card-actions">' +
+          '<a class="wa" href="https://wa.me/' + esc(a.phone) + '?text=' + msg + '" target="_blank" rel="noopener">WhatsApp</a>' +
+          '<a class="call" href="tel:+' + esc(a.phone) + '">Call</a>' +
+        '</div>' +
+        '<button class="remove" data-remove="' + esc(a.id) + '">Remove this ad</button>' +
+      '</article>';
+    });
+    $('adGrid').innerHTML = html;
+
+    var empty = $('empty');
+    if (shown.length) { empty.style.display = 'none'; return; }
+    empty.style.display = 'block';
+    if (ads.length) {
+      $('emptyTitle').textContent = 'No ads match your search';
+      $('emptyText').textContent = 'Try another category or word.';
+      $('emptyBtn').style.display = 'none';
+    } else {
+      $('emptyTitle').textContent = 'No ads yet';
+      $('emptyText').textContent = 'Ads you post will show up here.';
+      $('emptyBtn').style.display = 'inline-flex';
+    }
+  }
+
+  function setCat(cat) {
+    state.cat = cat;
+    $('searchCat').value = cat;
+    Array.prototype.forEach.call(document.querySelectorAll('.chip'), function (c) {
+      c.classList.toggle('on', c.getAttribute('data-cat') === cat);
+    });
+    render();
+  }
+  function goToAds() { $('ads').scrollIntoView({ behavior: 'smooth' }); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-cat]'), function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      setCat(el.getAttribute('data-cat'));
+      goToAds();
+    });
+  });
+
+  $('searchForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    state.q = $('searchBox').value.trim();
+    setCat($('searchCat').value);
+    goToAds();
+  });
+  $('searchBox').addEventListener('input', function () {
+    state.q = this.value.trim();
+    render();
+  });
+
+  $('adGrid').addEventListener('click', function (e) {
+    var id = e.target.getAttribute('data-remove');
+    if (!id) return;
+    if (!confirm('Remove this ad?')) return;
+    ads = ads.filter(function (a) { return a.id !== id; });
+    save();
+    render();
+  });
+
+  /* ---------- POST AN AD WINDOW ---------- */
+  var overlay = $('overlay');
+  function openModal() {
+    overlay.classList.add('open');
+    $('fTitle').focus();
+  }
+  function closeModal() { overlay.classList.remove('open'); }
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-post]'), function (el) {
+    el.addEventListener('click', function (e) { e.preventDefault(); openModal(); });
+  });
+  $('closeModal').addEventListener('click', closeModal);
+  overlay.addEventListener('click', function (e) { if (e.target === overlay) closeModal(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
+
+  $('fPhoto').addEventListener('change', function () {
+    var file = this.files && this.files[0];
+    photoData = '';
+    $('preview').style.display = 'none';
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        var max = 800;
+        var scale = Math.min(1, max / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * scale);
+        c.height = Math.round(img.height * scale);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        photoData = c.toDataURL('image/jpeg', 0.7);
+        $('preview').src = photoData;
+        $('preview').style.display = 'block';
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  $('adForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var title = $('fTitle').value.trim();
+    var cat = $('fCat').value;
+    var phone = normPhone($('fPhone').value);
+    var err = $('formError');
+    if (!title) { err.textContent = 'Enter what you are selling.'; return; }
+    if (!cat) { err.textContent = 'Choose a category.'; return; }
+    if (phone.length < 11) { err.textContent = 'Enter a valid phone number.'; return; }
+    err.textContent = '';
+
+    var ad = {
+      id: String(Date.now()),
+      title: title,
+      cat: cat,
+      price: $('fPrice').value.trim(),
+      loc: $('fLoc').value.trim() || 'Malawi',
+      vendor: $('fVendor').value.trim() || 'Seller',
+      phone: phone,
+      photo: photoData
+    };
+    ads.unshift(ad);
+    if (!save()) {
+      ads.shift();
+      err.textContent = 'Could not save: the browser storage is full. Try a smaller photo or remove old ads.';
+      return;
+    }
+    $('adForm').reset();
+    photoData = '';
+    $('preview').style.display = 'none';
+    closeModal();
+    setCat('All');
+    goToAds();
+  });
+
+  /* ---------- SLIDING BANNER ---------- */
+  var track = $('track');
+  var n = track.children.length;
+  var dotsBox = $('dots');
+  var cur = 0, timer = null;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (var d = 0; d < n; d++) {
+    (function (k) {
+      var b = document.createElement('button');
+      b.className = 'dot';
+      b.setAttribute('aria-label', 'Go to banner ' + (k + 1));
+      b.addEventListener('click', function () { go(k); restart(); });
+      dotsBox.appendChild(b);
+    })(d);
+  }
+  function go(k) {
+    cur = (k + n) % n;
+    track.style.transform = 'translateX(-' + (cur * 100) + '%)';
+    Array.prototype.forEach.call(dotsBox.children, function (b, i) { b.classList.toggle('on', i === cur); });
+  }
+  function stop() { if (timer) { clearInterval(timer); timer = null; } }
+  function start() { if (reduce || timer) return; timer = setInterval(function () { go(cur + 1); }, 5000); }
+  function restart() { stop(); start(); }
+
+  $('prev').addEventListener('click', function () { go(cur - 1); restart(); });
+  $('next').addEventListener('click', function () { go(cur + 1); restart(); });
+  var slider = document.querySelector('.slider');
+  slider.addEventListener('mouseenter', stop);
+  slider.addEventListener('mouseleave', start);
+
+  var x0 = null;
+  slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+  slider.addEventListener('touchend', function (e) {
+    if (x0 !== null) {
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) go(dx < 0 ? cur + 1 : cur - 1);
+    }
+    x0 = null; start();
+  });
+
+  go(0);
+  start();
+  render();
+})();
+</script>
+
+</body>
+</html>
+
